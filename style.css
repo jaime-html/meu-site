@@ -1,0 +1,308 @@
+/* 
+   PROJETO: Interface Eletrônica
+   DESCRIÇÃO: Estilização moderna para assistência técnica.
+   ORGANIZAÇÃO: Variáveis > Componentes > Layout > Responsividade
+*/
+
+:root {
+    /* Design Tokens - Cores do Sistema */
+    --primary-color: #003366;
+    --secondary-color: #0055aa;
+    --dark-color: #1a1a1a;
+    --light-bg: #f4f7f9;
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+/* Comportamentos Globais */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Componente: Marquee (Letreiro de Marcas) --- */
+/* Cria um loop infinito de marcas parceiras */
+.marquee-marcas {
+    background-color: #001a33; /* Azul bem escuro para contraste */
+    color: rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+    padding: 10px 0;
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--secondary-color);
+    user-select: none;
+}
+
+.marquee-wrapper {
+    display: flex;
+    width: max-content;
+    animation: scroll-marcas 40s linear infinite;
+}
+
+.marquee-wrapper:hover {
+    animation-play-state: paused; /* Pausa o movimento ao passar o mouse */
+}
+
+/* Agrupador de itens para garantir o loop contínuo */
+.marquee-items {
+    display: flex;
+    align-items: center;
+}
+
+.marquee-items span {
+    padding: 0 35px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* Animação de translação do letreiro */
+@keyframes scroll-marcas {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Estilos Base do Corpo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+}
+
+/* --- Header e Branding --- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Estilização do ícone/imagem de transistor no topo */
+.transistor {
+    background-color: var(--primary-color);
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.transistor img {
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+}
+
+/* --- Menu de Navegação --- */
+nav {
+    background-color: var(--dark-color);
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav a {
+    color: #eee;
+    text-decoration: none;
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: color 0.3s, text-shadow 0.3s, transform 0.3s;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: var(--white);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* Adiciona um efeito de brilho */
+    transform: scale(1.1); /* Faz o texto aumentar levemente */
+}
+
+nav a.active {
+    color: var(--white);
+    border-bottom: 3px solid var(--white); /* Indicador visual */
+    padding-bottom: 9px; /* Ajusta o padding para manter a altura */
+}
+
+/* --- Estrutura de Conteúdo --- */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- Grid de Serviços --- */
+/* Uso de CSS Grid para responsividade automática */
+ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+li {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 4px;
+    font-weight: 500;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+li:hover {
+    transform: translateX(5px);
+    background-color: #f0f7ff;
+}
+
+/* Destaque Técnico e Galeria */
+.destaque-tecnico {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.destaque-tecnico h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+/* Tratamento de imagens para evitar distorção */
+.img-servicos {
+    display: block;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 500px;
+    height: 600px; /* Aumentado para mostrar a parte de baixo das fotos (como a TV no conserto) */
+    object-fit: cover; /* Faz a imagem preencher todo o espaço das laterais */
+    object-position: top; /* Garante que o topo (cabeça do técnico) sempre apareça */
+    border-radius: 8px;
+}
+
+/* Efeito visual específico para barras de LED */
+.img-led {
+    display: block;
+    margin: 15px auto;
+    width: 100%;
+    max-width: 500px;
+    height: 600px; /* Mantendo a uniformidade com as outras imagens da seção */
+    object-fit: contain; /* 'contain' é melhor para as barras de LED não serem cortadas */
+    filter: drop-shadow(0 0 15px rgba(0, 180, 255, 0.7)); /* Adiciona um brilho azulado de LED */
+    mix-blend-mode: multiply; /* Remove o fundo branco da imagem para destacar as barras */
+    border-radius: 5px;
+}
+
+/* --- Rodapé e Contatos --- */
+footer {
+    background-color: var(--dark-color);
+    color: #ccc;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+footer p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.icon-whatsapp {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+/* Estilização do contador de visitas dinâmico */
+#visit-count {
+    color: var(--secondary-color);
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+
+/* Animações de Revelação */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Media Queries (Mobile) --- */
+@media (max-width: 600px) {
+    header { 
+        padding: 20px 10px; 
+    }
+    
+    header h1 { 
+        font-size: 1.5rem; 
+    }
+
+    nav { 
+        flex-direction: column; 
+        text-align: center; 
+    }
+
+    nav a {
+        border-bottom: 1px solid #333;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    main { 
+        margin: 10px auto; 
+        padding: 10px; 
+    }
+
+    .img-servicos, .img-led {
+        height: 350px; /* Reduz a altura em celulares para não ocupar a tela toda */
+    }
+
+    .destaque-tecnico h3 {
+        font-size: 1.4rem;
+    }
+}
